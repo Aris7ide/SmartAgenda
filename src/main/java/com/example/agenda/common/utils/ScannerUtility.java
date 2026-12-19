@@ -1,0 +1,91 @@
+package com.example.agenda.common.utils;
+
+import java.time.LocalDate;
+import java.util.Scanner;
+
+public class ScannerUtility {
+    private static final Scanner scanner = new Scanner(System.in);
+
+    private ScannerUtility() {}
+
+    public static String readString(String message) {
+        while (true) {
+            System.out.print(message);
+            String input = scanner.nextLine().trim();
+            if (!input.isEmpty()) {return input;}
+            System.err.println("Cannot be left blank");
+        }
+    }
+
+    public static int readInt(String message) {
+        while (true) {
+            System.out.print(message);
+            int input = scanner.nextInt();
+            if (input < 0 || input > 9999) {return input;}
+            System.err.println("Needs to be a valid number");
+        }
+    }
+
+    public static String readYorN(String message) {
+        while (true) {
+            System.out.print(message);
+            String input = scanner.nextLine();
+            if (input.equalsIgnoreCase("Y") || input.equalsIgnoreCase("N")) {return input;}
+            System.err.println("Needs to be Y or N");
+        }
+    }
+
+    public static int readYear() {
+        while (true) {
+            System.out.print("Year? YYYY \n");
+            int year = scanner.nextInt();
+            if (year > 1900 && year < 2200) {return year;}
+            System.err.println("Needs to be a valid year");
+        }
+    }
+
+    public static int readMonth() {
+        while (true) {
+            System.out.print("Month? MM \n");
+            int month = scanner.nextInt();
+            if (month >=1 && month <= 12) {return month;}
+            System.err.println("Needs to be a valid month");
+        }
+    }
+
+    public static int readDay() {
+        while (true) {
+            System.out.print("Day? DD \n");
+            int day = scanner.nextInt();
+            if (day >= 1 && day <= 31) {return day;}
+            System.err.println("Needs to be a valid day");
+        }
+    }
+
+    public static LocalDate readDate() {
+        while (true) {
+            int year = readYear();
+            int month = readMonth();
+            int day = readDay();
+
+            if (LocalDate.of(year,month,day).isAfter(LocalDate.now())) {
+                return LocalDate.of(year,month,day);
+            }
+
+            System.err.println("Needs to be a valid date and not in the past");
+        }
+    }
+
+    public static Priority readPriority(String message) {
+        while (true) {
+            System.out.print(message);
+            String input = scanner.nextLine();
+            if (input.equalsIgnoreCase("LOW")
+            || input.equalsIgnoreCase("MEDIUM")
+            || input.equalsIgnoreCase("HIGH")) {
+                return Priority.valueOf(input);
+            }
+            System.err.println("Needs to be a valid priority (LOW/MEDIUM/HIGH)");
+        }
+    }
+}
