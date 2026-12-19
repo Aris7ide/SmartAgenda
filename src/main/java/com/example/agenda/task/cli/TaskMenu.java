@@ -1,6 +1,7 @@
 package com.example.agenda.task.cli;
 
 import com.example.agenda.common.utils.Priority;
+import com.example.agenda.common.utils.ScannerUtility;
 import com.example.agenda.task.model.Task;
 import com.example.agenda.task.service.TaskService;
 
@@ -16,25 +17,21 @@ public class TaskMenu {
     private Priority priority;
     private LocalDate dueDate;
 
+    public void Start() {
 
-    public void taskMenuStart() {
-        System.out.println("CREATE TASK \n"+
-                "What's the title?");
-        title = scanner.nextLine();
+        title = ScannerUtility.readString("CREATE TASK \n"+
+                "What's the title?\n");
 
-        System.out.println("What's the description?");
-        description = scanner.nextLine();
+        description = ScannerUtility.readString("What's the description?\n");
 
         System.out.println("What's the priority? \n" +
                 "LOW/MEDIUM/HIGH");
         priority = Priority.valueOf(scanner.nextLine());
 
-        System.out.println("Does it have a due date? Y/N");
-        String dueDateYN = scanner.nextLine();
+        String dueDateYN = ScannerUtility.readString("Does it have a due date? Y/N\n");
 
         if (dueDateYN.equals("Y")) {
-            System.out.println("What's the due date? YYYY/MM/DD");
-            dueDate = LocalDate.parse(scanner.nextLine(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            dueDate = ScannerUtility.readDate();
         }
 
         Task task = new Task(title, description, priority, dueDate);
