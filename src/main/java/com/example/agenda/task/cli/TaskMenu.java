@@ -19,17 +19,18 @@ public class TaskMenu {
 
     public void Start() {
 
-        title = ScannerUtility.readString("CREATE TASK \n"+
-                "What's the title?\n");
-
+        title = ScannerUtility.readString("CREATE TASK \nWhat's the title?\n");
         description = ScannerUtility.readString("What's the description?\n");
 
-        System.out.println("What's the priority? \n" +
-                "LOW/MEDIUM/HIGH");
-        priority = Priority.valueOf(scanner.nextLine());
+
+        String priorityYN = ScannerUtility.readYorN("Priority? Y/N\n");
+        if (priorityYN.equals("Y")) {
+            priority = ScannerUtility.readPriority("What's the priority? \n LOW/MEDIUM/HIGH\n");
+        } if  (priorityYN.equals("N")) {
+            priority = Priority.MEDIUM;
+        }
 
         String dueDateYN = ScannerUtility.readString("Does it have a due date? Y/N\n");
-
         if (dueDateYN.equals("Y")) {
             dueDate = ScannerUtility.readDate();
         }

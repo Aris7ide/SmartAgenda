@@ -75,4 +75,17 @@ public class ScannerUtility {
             System.err.println("Needs to be a valid date and not in the past");
         }
     }
+
+    public static Priority readPriority(String message) {
+        while (true) {
+            System.out.print(message);
+            String input = scanner.nextLine();
+            if (input.equalsIgnoreCase("LOW")
+            || input.equalsIgnoreCase("MEDIUM")
+            || input.equalsIgnoreCase("HIGH")) {
+                return Priority.valueOf(input);
+            }
+            System.err.println("Needs to be a valid priority (LOW/MEDIUM/HIGH)");
+        }
+    }
 }

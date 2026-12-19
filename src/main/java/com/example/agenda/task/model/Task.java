@@ -12,40 +12,16 @@ public class Task {
     private String description;
     private Priority priority;
     private LocalDate dueDate;
-    private LocalDateTime createdOn;
+    private LocalDate createdOn;
     private Status status;
 
     public Task(String title, String description, Priority priority, LocalDate dueDate) {
         this.title = title;
         this.description = description;
-        this.priority = Priority.MEDIUM;
+        this.priority = priority;
         this.dueDate = dueDate;
-        this.createdOn = LocalDateTime.now();
+        this.createdOn = LocalDate.now();
         this.status = Status.NOT_COMPLETED;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public Priority getPriority() {
-        return priority;
-    }
-
-    public LocalDate getDueDate() {
-        return dueDate;
-    }
-
-    public LocalDateTime getCreatedOn() {
-        return createdOn;
-    }
-
-    public Status getStatus() {
-        return status;
     }
 
     @Override
