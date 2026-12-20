@@ -21,7 +21,8 @@ public class ScannerUtility {
         while (true) {
             System.out.print(message);
             int input = scanner.nextInt();
-            if (input < 0 || input > 9999) {return input;}
+            scanner.nextLine();
+            if (input >= 0 || input < 9999) {return input;}
             System.err.println("Needs to be a valid number");
         }
     }

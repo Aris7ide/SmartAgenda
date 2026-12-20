@@ -18,20 +18,21 @@ public class TaskMenu {
     private LocalDate dueDate;
 
     public void Start() {
-        int option = ScannerUtility.readInt("MANAGE YOUR TASKS\n" +
-                "1. View your tasks\n" +
-                "2. Search tasks by name\n" +
-                "3. Create a new task\n" +
-                "4. Delete tasks\n" +
-                "0. Go Back");
-        if (option != 0) {
+        int option = 1;
+        while (option != 0) {
+            option = ScannerUtility.readInt("MANAGE YOUR TASKS\n" +
+                    "1. View your tasks\n" +
+                    "2. Search tasks by name\n" +
+                    "3. Create a new task\n" +
+                    "4. Delete tasks\n" +
+                    "0. Go Back\n");
             switch (option) {
                 case 1:
                     break;
                 case 2:
-                    createTask();
                     break;
                 case 3:
+                    createTask();
                     break;
                 case 4:
                     break;
@@ -52,7 +53,7 @@ public class TaskMenu {
         }
 
         String dueDateYN = ScannerUtility.readString("Does it have a due date? Y/N\n");
-        if (dueDateYN.equals("Y")) {
+        if (dueDateYN.equalsIgnoreCase("Y")) {
             dueDate = ScannerUtility.readDate();
         }
 
