@@ -18,7 +18,28 @@ public class TaskMenu {
     private LocalDate dueDate;
 
     public void Start() {
+        int option = ScannerUtility.readInt("MANAGE YOUR TASKS\n" +
+                "1. View your tasks\n" +
+                "2. Search tasks by name\n" +
+                "3. Create a new task\n" +
+                "4. Delete tasks\n" +
+                "0. Go Back");
+        if (option != 0) {
+            switch (option) {
+                case 1:
+                    break;
+                case 2:
+                    createTask();
+                    break;
+                case 3:
+                    break;
+                case 4:
+                    break;
+            }
+        }
+    }
 
+    public void createTask() {
         title = ScannerUtility.readString("CREATE TASK \nWhat's the title?\n");
         description = ScannerUtility.readString("What's the description?\n");
 
