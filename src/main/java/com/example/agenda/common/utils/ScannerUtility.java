@@ -38,7 +38,7 @@ public class ScannerUtility {
 
     public static int readYear() {
         while (true) {
-            System.out.println("Year? YYYY \n");
+            System.out.println("Year? YYYY");
             int year = scanner.nextInt();
             if (year > 1900 && year < 2200) {return year;}
             System.err.println("Needs to be a valid year");
@@ -47,7 +47,7 @@ public class ScannerUtility {
 
     public static int readMonth() {
         while (true) {
-            System.out.println("Month? MM \n");
+            System.out.println("Month? MM");
             int month = scanner.nextInt();
             if (month >=1 && month <= 12) {return month;}
             System.err.println("Needs to be a valid month");
@@ -56,7 +56,7 @@ public class ScannerUtility {
 
     public static int readDay() {
         while (true) {
-            System.out.println("Day? DD \n");
+            System.out.println("Day? DD");
             int day = scanner.nextInt();
             if (day >= 1 && day <= 31) {return day;}
             System.err.println("Needs to be a valid day");

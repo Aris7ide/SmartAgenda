@@ -35,8 +35,10 @@ public class TaskMenu {
                     taskService.addTask();
                     break;
                 case 4:
+                    taskService.markCompleted();
                     break;
                 case 5:
+                    taskService.updateTask();
                     break;
                 case 6:
                     break;
