@@ -24,6 +24,10 @@ public class Task {
         this.status = Status.NOT_COMPLETED;
     }
 
+    public String getTitle() {
+        return title;
+    }
+
     public Status getStatus() {
         return status;
     }

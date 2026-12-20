@@ -10,7 +10,7 @@ public class ScannerUtility {
 
     public static String readString(String message) {
         while (true) {
-            System.out.print(message);
+            System.out.println(message);
             String input = scanner.nextLine().trim();
             if (!input.isEmpty()) {return input;}
             System.err.println("Cannot be left blank");
@@ -19,7 +19,7 @@ public class ScannerUtility {
 
     public static int readInt(String message) {
         while (true) {
-            System.out.print(message);
+            System.out.println(message);
             int input = scanner.nextInt();
             scanner.nextLine();
             if (input >= 0 || input < 9999) {return input;}
@@ -29,7 +29,7 @@ public class ScannerUtility {
 
     public static String readYorN(String message) {
         while (true) {
-            System.out.print(message);
+            System.out.println(message);
             String input = scanner.nextLine();
             if (input.equalsIgnoreCase("Y") || input.equalsIgnoreCase("N")) {return input;}
             System.err.println("Needs to be Y or N");
@@ -38,7 +38,7 @@ public class ScannerUtility {
 
     public static int readYear() {
         while (true) {
-            System.out.print("Year? YYYY \n");
+            System.out.println("Year? YYYY \n");
             int year = scanner.nextInt();
             if (year > 1900 && year < 2200) {return year;}
             System.err.println("Needs to be a valid year");
@@ -47,7 +47,7 @@ public class ScannerUtility {
 
     public static int readMonth() {
         while (true) {
-            System.out.print("Month? MM \n");
+            System.out.println("Month? MM \n");
             int month = scanner.nextInt();
             if (month >=1 && month <= 12) {return month;}
             System.err.println("Needs to be a valid month");
@@ -56,7 +56,7 @@ public class ScannerUtility {
 
     public static int readDay() {
         while (true) {
-            System.out.print("Day? DD \n");
+            System.out.println("Day? DD \n");
             int day = scanner.nextInt();
             if (day >= 1 && day <= 31) {return day;}
             System.err.println("Needs to be a valid day");
@@ -79,7 +79,7 @@ public class ScannerUtility {
 
     public static Priority readPriority(String message) {
         while (true) {
-            System.out.print(message);
+            System.out.println(message);
             String input = scanner.nextLine();
             if (input.equalsIgnoreCase("LOW")
             || input.equalsIgnoreCase("MEDIUM")

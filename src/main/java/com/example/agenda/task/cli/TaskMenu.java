@@ -21,12 +21,13 @@ public class TaskMenu {
                     "2. Search tasks by name\n" +
                     "3. Create a new task\n" +
                     "4. Delete tasks\n" +
-                    "0. Go Back\n");
+                    "0. Go Back");
             switch (option) {
                 case 1:
                     System.out.println(taskService.getTasks());
                     break;
                 case 2:
+                    System.out.println(taskService.getTasksByName());
                     break;
                 case 3:
                     taskService.addTask();

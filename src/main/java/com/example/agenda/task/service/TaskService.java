@@ -32,25 +32,25 @@ public class TaskService {
     }
 
     public void addTask() {
-            title = ScannerUtility.readString("CREATE TASK \nWhat's the title?\n");
-            description = ScannerUtility.readString("What's the description?\n");
+            title = ScannerUtility.readString("CREATE TASK \nWhat's the title?");
+            description = ScannerUtility.readString("What's the description?");
 
 
-            String priorityYN = ScannerUtility.readYorN("Priority? Y/N\n");
+            String priorityYN = ScannerUtility.readYorN("Priority? Y/N");
             if (priorityYN.equals("Y")) {
-                priority = ScannerUtility.readPriority("What's the priority? \n LOW/MEDIUM/HIGH\n");
+                priority = ScannerUtility.readPriority("What's the priority? \n LOW/MEDIUM/HIGH");
             } if  (priorityYN.equals("N")) {
                 priority = Priority.MEDIUM;
             }
 
-            String dueDateYN = ScannerUtility.readString("Does it have a due date? Y/N\n");
+            String dueDateYN = ScannerUtility.readString("Does it have a due date? Y/N");
             if (dueDateYN.equalsIgnoreCase("Y")) {
                 dueDate = ScannerUtility.readDate();
             }
 
             Task task = new Task(title, description, priority, dueDate);
             tasks.add(task);
-            System.out.println("TASK CREATED CORRECTLY\n");
+            System.out.println("TASK CREATED CORRECTLY");
     }
 
     public List<Task> getTasks() {
@@ -60,7 +60,7 @@ public class TaskService {
             option = ScannerUtility.readInt("What tasks do you wanna see?\n" +
                     "1. All tasks\n" +
                     "2. All tasks to complete\n" +
-                    "3. All tasks completed\n");
+                    "3. All tasks completed");
             switch (option) {
                 case 1:
                     option = 0;
@@ -76,5 +76,10 @@ public class TaskService {
             }
         }
         return null;
+    }
+
+    public List<Task> getTasksByName () {
+        String name = ScannerUtility.readString("What's the title?");
+        return tasks.stream().filter(task -> task.getTitle().equalsIgnoreCase(name)).toList();
     }
 }
