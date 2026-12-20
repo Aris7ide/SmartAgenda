@@ -1,4 +1,4 @@
-package com.example.agenda.infrastructure.sql;
+package com.example.agenda.infrastructure.sql.config;
 
 import com.example.agenda.common.exception.DatabaseException;
 
