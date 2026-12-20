@@ -24,6 +24,10 @@ public class Task {
         this.status = Status.NOT_COMPLETED;
     }
 
+    public Status getStatus() {
+        return status;
+    }
+
     @Override
     public String toString() {
         return "TASK: " + this.title + " |Priority: " + this.priority + " |Due date´: " + this.dueDate + " |Created on: " + this.createdOn;

@@ -11,11 +11,7 @@ import java.util.Scanner;
 
 public class TaskMenu {
 
-    Scanner scanner = new Scanner(System.in);
-    private String title;
-    private String description;
-    private Priority priority;
-    private LocalDate dueDate;
+    private final TaskService taskService = TaskService.getInstance();
 
     public void Start() {
         int option = 1;
@@ -28,11 +24,12 @@ public class TaskMenu {
                     "0. Go Back\n");
             switch (option) {
                 case 1:
+                    System.out.println(taskService.getTasks());
                     break;
                 case 2:
                     break;
                 case 3:
-                    createTask();
+                    taskService.addTask();
                     break;
                 case 4:
                     break;
@@ -40,26 +37,5 @@ public class TaskMenu {
         }
     }
 
-    public void createTask() {
-        title = ScannerUtility.readString("CREATE TASK \nWhat's the title?\n");
-        description = ScannerUtility.readString("What's the description?\n");
 
-
-        String priorityYN = ScannerUtility.readYorN("Priority? Y/N\n");
-        if (priorityYN.equals("Y")) {
-            priority = ScannerUtility.readPriority("What's the priority? \n LOW/MEDIUM/HIGH\n");
-        } if  (priorityYN.equals("N")) {
-            priority = Priority.MEDIUM;
-        }
-
-        String dueDateYN = ScannerUtility.readString("Does it have a due date? Y/N\n");
-        if (dueDateYN.equalsIgnoreCase("Y")) {
-            dueDate = ScannerUtility.readDate();
-        }
-
-        Task task = new Task(title, description, priority, dueDate);
-        TaskService.getInstance().addTask(task);
-        System.out.println("TASK CREATED CORRECTLY\n");
-        TaskService.getInstance().getTasks().forEach(System.out::println);
-    }
 }

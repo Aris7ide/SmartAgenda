@@ -1,7 +1,11 @@
 package com.example.agenda.task.service;
 
+import com.example.agenda.common.utils.Priority;
+import com.example.agenda.common.utils.ScannerUtility;
+import com.example.agenda.common.utils.Status;
 import com.example.agenda.task.model.Task;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +14,11 @@ public class TaskService {
     //PATTERN SINGLETON, SOLO SE CREA UNA VEZ
     private static TaskService instance;
     private List<Task> tasks;
+
+    private String title;
+    private String description;
+    private Priority priority;
+    private LocalDate dueDate;
 
     private TaskService() {
         this.tasks = new ArrayList<>();
@@ -22,11 +31,50 @@ public class TaskService {
         return instance;
     }
 
-    public void addTask(Task task) {
-        this.tasks.add(task);
+    public void addTask() {
+            title = ScannerUtility.readString("CREATE TASK \nWhat's the title?\n");
+            description = ScannerUtility.readString("What's the description?\n");
+
+
+            String priorityYN = ScannerUtility.readYorN("Priority? Y/N\n");
+            if (priorityYN.equals("Y")) {
+                priority = ScannerUtility.readPriority("What's the priority? \n LOW/MEDIUM/HIGH\n");
+            } if  (priorityYN.equals("N")) {
+                priority = Priority.MEDIUM;
+            }
+
+            String dueDateYN = ScannerUtility.readString("Does it have a due date? Y/N\n");
+            if (dueDateYN.equalsIgnoreCase("Y")) {
+                dueDate = ScannerUtility.readDate();
+            }
+
+            Task task = new Task(title, description, priority, dueDate);
+            tasks.add(task);
+            System.out.println("TASK CREATED CORRECTLY\n");
     }
 
     public List<Task> getTasks() {
-        return tasks;
+        int option = 1;
+
+        while (option != 0) {
+            option = ScannerUtility.readInt("What tasks do you wanna see?\n" +
+                    "1. All tasks\n" +
+                    "2. All tasks to complete\n" +
+                    "3. All tasks completed\n");
+            switch (option) {
+                case 1:
+                    option = 0;
+                    return tasks.stream().toList();
+                case 2:
+                    option = 0;
+                    return tasks.stream().filter(task -> task.getStatus().equals(Status.NOT_COMPLETED)).toList();
+                case 3:
+                    option = 0;
+                    return tasks.stream().filter(task -> task.getStatus().equals(Status.COMPLETED)).toList();
+                default:
+                    option = 0;
+            }
+        }
+        return null;
     }
 }
