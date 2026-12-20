@@ -82,4 +82,9 @@ public class TaskService {
         String name = ScannerUtility.readString("What's the title?");
         return tasks.stream().filter(task -> task.getTitle().equalsIgnoreCase(name)).toList();
     }
+
+    public void markCompleted() {
+        String name = ScannerUtility.readString("What's the title?");
+        Task taskComplete = tasks.stream().filter(task -> task.getTitle().equalsIgnoreCase(name)).findFirst().orElse(null);
+    }
 }

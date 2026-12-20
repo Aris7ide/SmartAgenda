@@ -20,7 +20,9 @@ public class TaskMenu {
                     "1. View your tasks\n" +
                     "2. Search tasks by name\n" +
                     "3. Create a new task\n" +
-                    "4. Delete tasks\n" +
+                    "4. Mark as completed\n" +
+                    "5. Update a task\n" +
+                    "6. Delete tasks\n" +
                     "0. Go Back");
             switch (option) {
                 case 1:
@@ -33,6 +35,10 @@ public class TaskMenu {
                     taskService.addTask();
                     break;
                 case 4:
+                    break;
+                case 5:
+                    break;
+                case 6:
                     break;
             }
         }
