@@ -41,6 +41,10 @@ public class TaskMenu {
                     taskService.updateTask();
                     break;
                 case 6:
+                    taskService.deleteTask();
+                    break;
+                case 0:
+                    option = 0;
                     break;
             }
         }

@@ -134,4 +134,15 @@ public class TaskService {
             System.out.println("No such task found");
         }
     }
+
+    public void deleteTask() {
+        String name = ScannerUtility.readString("What's the title?");
+        Optional<Task> task = tasks.stream().filter(t ->  t.getTitle().equalsIgnoreCase(name)).findFirst();
+        if (task.isPresent()) {
+            tasks.remove(task.get());
+            System.out.println("Task removed successfully");
+        } else {
+            System.out.println("No such task found");
+        }
+    }
 }
