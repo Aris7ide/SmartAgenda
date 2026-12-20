@@ -11,33 +11,44 @@ import java.util.Scanner;
 
 public class TaskMenu {
 
-    Scanner scanner = new Scanner(System.in);
-    private String title;
-    private String description;
-    private Priority priority;
-    private LocalDate dueDate;
+    private final TaskService taskService = TaskService.getInstance();
 
     public void Start() {
-
-        title = ScannerUtility.readString("CREATE TASK \nWhat's the title?\n");
-        description = ScannerUtility.readString("What's the description?\n");
-
-
-        String priorityYN = ScannerUtility.readYorN("Priority? Y/N\n");
-        if (priorityYN.equals("Y")) {
-            priority = ScannerUtility.readPriority("What's the priority? \n LOW/MEDIUM/HIGH\n");
-        } if  (priorityYN.equals("N")) {
-            priority = Priority.MEDIUM;
+        int option = 1;
+        while (option != 0) {
+            option = ScannerUtility.readInt("MANAGE YOUR TASKS\n" +
+                    "1. View your tasks\n" +
+                    "2. Search tasks by name\n" +
+                    "3. Create a new task\n" +
+                    "4. Mark as completed\n" +
+                    "5. Update a task\n" +
+                    "6. Delete tasks\n" +
+                    "0. Go Back");
+            switch (option) {
+                case 1:
+                    System.out.println(taskService.getTasks());
+                    break;
+                case 2:
+                    System.out.println(taskService.getTasksByName());
+                    break;
+                case 3:
+                    taskService.addTask();
+                    break;
+                case 4:
+                    taskService.markCompleted();
+                    break;
+                case 5:
+                    taskService.updateTask();
+                    break;
+                case 6:
+                    taskService.deleteTask();
+                    break;
+                case 0:
+                    option = 0;
+                    break;
+            }
         }
-
-        String dueDateYN = ScannerUtility.readString("Does it have a due date? Y/N\n");
-        if (dueDateYN.equals("Y")) {
-            dueDate = ScannerUtility.readDate();
-        }
-
-        Task task = new Task(title, description, priority, dueDate);
-        TaskService.getInstance().addTask(task);
-        System.out.println("TASK CREATED CORRECTLY\n");
-        TaskService.getInstance().getTasks().forEach(System.out::println);
     }
+
+
 }
