@@ -1,8 +1,7 @@
-package com.example.agenda.infrastructure.sql;
+package com.example.agenda.common.persistence;
 
 
 import com.example.agenda.common.exception.DatabaseException;
-import com.example.agenda.infrastructure.sql.config.DatabaseConfig;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 

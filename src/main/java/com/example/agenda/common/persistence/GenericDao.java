@@ -1,4 +1,4 @@
-package com.example.agenda.infrastructure.sql.dao;
+package com.example.agenda.common.persistence;
 
 import java.util.List;
 import java.util.Optional;
