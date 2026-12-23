@@ -1,4 +1,4 @@
-package com.example.agenda.infrastructure.sql.dao.task;
+package com.example.agenda.task.repository;
 
 import com.example.agenda.common.persistence.GenericDao;
 import com.example.agenda.task.model.Task;

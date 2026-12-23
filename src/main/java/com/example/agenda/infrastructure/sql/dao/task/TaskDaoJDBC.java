@@ -6,6 +6,7 @@ import com.example.agenda.common.utils.Priority;
 import com.example.agenda.common.utils.Status;
 import com.example.agenda.common.persistence.DatabaseConnection;
 import com.example.agenda.task.model.Task;
+import com.example.agenda.task.repository.TaskDao;
 
 import java.sql.*;
 import java.time.LocalDateTime;
