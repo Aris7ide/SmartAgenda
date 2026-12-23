@@ -38,12 +38,7 @@ public class TaskDaoJDBC implements TaskDao {
                 statement.setString(3, entity.getTitle());
                 statement.setString(4, entity.getDescription());
 
-                if (entity.getDueDate() != null) {
-                    statement.setTimestamp(
-                            5, Timestamp.valueOf(LocalDateTime.MIN));
-                } else {
-                    statement.setNull(5, Types.TIMESTAMP);
-                }
+                setDueDate(statement, entity.getDueDate());
 
                 statement.executeUpdate();
 
@@ -109,12 +104,7 @@ public class TaskDaoJDBC implements TaskDao {
                 statement.setString(3, entity.getTitle());
                 statement.setString(4, entity.getDescription());
 
-                if (entity.getDueDate() != null) {
-                    statement.setTimestamp(
-                            5, Timestamp.valueOf(LocalDateTime.MIN));
-                } else {
-                    statement.setNull(5, Types.TIMESTAMP);
-                }
+                setDueDate(statement, entity.getDueDate());
 
                 statement.setInt(6, entity.getId());
 
@@ -200,13 +190,21 @@ public class TaskDaoJDBC implements TaskDao {
         return tasks;
     }
 
+    private void setDueDate(PreparedStatement statement, Optional<LocalDateTime> dueDate) throws SQLException {
+        if (dueDate != null && dueDate.isPresent()) {
+            statement.setTimestamp(5, Timestamp.valueOf(dueDate.get()));
+        } else {
+            statement.setNull(5, Types.TIMESTAMP);
+        }
+    }
+
     private Optional<Task> mapResultSet(ResultSet resultSet) throws SQLException {
         return Optional.of(new Task(
                 resultSet.getInt("id"),
                 resultSet.getString("text_title"),
                 resultSet.getString("text_content"),
                 Priority.values()[resultSet.getInt("priority")],
-                Optional.ofNullable(resultSet.getTimestamp("date_proximity").toLocalDateTime()),
+                Optional.ofNullable(resultSet.getTimestamp("date_proximity")).map(Timestamp::toLocalDateTime),
                 resultSet.getTimestamp("date_creation").toLocalDateTime(),
                 Status.values()[resultSet.getInt("status")]
         ));
