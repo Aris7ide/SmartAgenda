@@ -10,11 +10,24 @@ import java.util.Optional;
 
 @Data
 public class Task {
-    @NonNull private Integer id;
-    @NonNull private String title;
-    @NonNull private String description;
-    @NonNull private Priority priority;
+
+    @NonNull
+    private Integer id;
+
+    @NonNull
+    private String title;
+
+    @NonNull
+    private String description;
+
+    @NonNull
+    private Priority priority;
+
     private final Optional<LocalDateTime> dueDate;
-    @NonNull private LocalDateTime createdOn;
-    @NonNull private Status status;
+
+    @NonNull
+    private LocalDateTime createdOn;
+
+    @NonNull
+    private Status status;
 }

@@ -17,16 +17,16 @@ public interface TaskMapper {
 
     @Mapping(target = "id", constant = "0")
     @Mapping(target = "status", constant = "NOT_COMPLETED")
-//    @Mapping(target = "createdOn", source = "createdOn")
+    @Mapping(target = "createdOn", expression = "java(java.time.LocalDateTime.now())")
     Task toEntity(TaskCreate dto);
 
-//    @Mapping(target = "id", source = "existing.id")
-//    @Mapping(target = "createdOn", source = "existing.createdOn")
-//    @Mapping(target = "status", source = "existing.status")
-//    @Mapping(target = "title", source = "dto.title")
-//    @Mapping(target = "description", source = "dto.description")
-//    @Mapping(target = "priority", source = "dto.priority")
-//    @Mapping(target = "dueDate", source = "dto.dueDate")
+    @Mapping(target = "id", source = "existing.id")
+    @Mapping(target = "createdOn", source = "existing.createdOn")
+    @Mapping(target = "status", source = "existing.status")
+    @Mapping(target = "title", source = "dto.title")
+    @Mapping(target = "description", source = "dto.description")
+    @Mapping(target = "priority", source = "dto.priority")
+    @Mapping(target = "dueDate", source = "dto.dueDate")
     Task toUpdatedEntity(Task existing, TaskUpdate dto);
 
     TaskResponse toResponse(Task task);
