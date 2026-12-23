@@ -4,10 +4,7 @@ import com.example.agenda.common.utils.Priority;
 import com.example.agenda.common.utils.Status;
 import lombok.Data;
 import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
 
-import java.sql.Date;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
