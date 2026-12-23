@@ -1,0 +1,3 @@
+FROM mysql:8.4
+
+COPY src/main/java/com/example/agenda/infrastructure/sql/smart-agenda-drop-create-schema.sql /docker-entrypoint-initdb.d/init.sql
