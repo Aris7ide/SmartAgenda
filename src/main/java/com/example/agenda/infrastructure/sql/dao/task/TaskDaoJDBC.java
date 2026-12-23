@@ -4,7 +4,7 @@ package com.example.agenda.infrastructure.sql.dao.task;
 import com.example.agenda.common.exception.DatabaseException;
 import com.example.agenda.common.utils.Priority;
 import com.example.agenda.common.utils.Status;
-import com.example.agenda.infrastructure.sql.DatabaseConnection;
+import com.example.agenda.common.persistence.DatabaseConnection;
 import com.example.agenda.task.model.Task;
 
 import java.sql.*;

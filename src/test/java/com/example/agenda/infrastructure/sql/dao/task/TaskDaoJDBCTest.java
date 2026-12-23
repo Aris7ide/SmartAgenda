@@ -2,9 +2,9 @@ package com.example.agenda.infrastructure.sql.dao.task;
 
 import com.example.agenda.common.utils.Priority;
 import com.example.agenda.common.utils.Status;
-import com.example.agenda.infrastructure.sql.DatabaseConnection;
-import com.example.agenda.infrastructure.sql.config.DatabaseConfig;
-import com.example.agenda.infrastructure.sql.config.DatabaseConfigFactory;
+import com.example.agenda.common.persistence.DatabaseConnection;
+import com.example.agenda.common.persistence.DatabaseConfig;
+import com.example.agenda.common.persistence.DatabaseConfigFactory;
 import com.example.agenda.task.model.Task;
 import org.assertj.core.api.SoftAssertions;
 import org.h2.tools.RunScript;

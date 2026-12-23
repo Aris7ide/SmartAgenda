@@ -1,6 +1,8 @@
 package com.example.agenda.common.utils;
 
+import java.time.DateTimeException;
 import java.time.LocalDate;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class ScannerUtility {
@@ -20,17 +22,18 @@ public class ScannerUtility {
     public static int readInt(String message) {
         while (true) {
             System.out.println(message);
-            int input = scanner.nextInt();
-            scanner.nextLine();
-            if (input >= 0 || input < 9999) {return input;}
-            System.err.println("Needs to be a valid number");
+            try {
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.err.println("Needs to be a valid number");
+            }
         }
     }
 
     public static String readYorN(String message) {
         while (true) {
             System.out.println(message);
-            String input = scanner.nextLine();
+            String input = scanner.nextLine().trim();
             if (input.equalsIgnoreCase("Y") || input.equalsIgnoreCase("N")) {return input;}
             System.err.println("Needs to be Y or N");
         }
@@ -38,8 +41,7 @@ public class ScannerUtility {
 
     public static int readYear() {
         while (true) {
-            System.out.println("Year? YYYY");
-            int year = scanner.nextInt();
+            int year = readInt("Year? YYYY");
             if (year > 1900 && year < 2200) {return year;}
             System.err.println("Needs to be a valid year");
         }
@@ -47,8 +49,7 @@ public class ScannerUtility {
 
     public static int readMonth() {
         while (true) {
-            System.out.println("Month? MM");
-            int month = scanner.nextInt();
+            int month = readInt("Month? MM");
             if (month >=1 && month <= 12) {return month;}
             System.err.println("Needs to be a valid month");
         }
@@ -56,8 +57,7 @@ public class ScannerUtility {
 
     public static int readDay() {
         while (true) {
-            System.out.println("Day? DD");
-            int day = scanner.nextInt();
+            int day = readInt("Day? DD");
             if (day >= 1 && day <= 31) {return day;}
             System.err.println("Needs to be a valid day");
         }
@@ -69,8 +69,13 @@ public class ScannerUtility {
             int month = readMonth();
             int day = readDay();
 
-            if (LocalDate.of(year,month,day).isAfter(LocalDate.now())) {
-                return LocalDate.of(year,month,day);
+            try {
+                LocalDate date = LocalDate.of(year, month, day);
+                if (date.isAfter(LocalDate.now())) {
+                    return date;
+                }
+            } catch (DateTimeException e) {
+                // Ask for another date when the day does not exist in that month.
             }
 
             System.err.println("Needs to be a valid date and not in the past");
@@ -80,11 +85,11 @@ public class ScannerUtility {
     public static Priority readPriority(String message) {
         while (true) {
             System.out.println(message);
-            String input = scanner.nextLine();
+            String input = scanner.nextLine().trim();
             if (input.equalsIgnoreCase("LOW")
             || input.equalsIgnoreCase("MEDIUM")
             || input.equalsIgnoreCase("HIGH")) {
-                return Priority.valueOf(input);
+                return Priority.valueOf(input.toUpperCase(Locale.ROOT));
             }
             System.err.println("Needs to be a valid priority (LOW/MEDIUM/HIGH)");
         }
