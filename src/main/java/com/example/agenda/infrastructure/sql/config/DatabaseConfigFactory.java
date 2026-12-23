@@ -8,14 +8,14 @@ import java.io.InputStream;
 import java.util.Properties;
 
 public class DatabaseConfigFactory {
-
-    public DatabaseConfig createConfigFromProperties(String filePath) {
+    public DatabaseConfig createConfigFromProperties(String filePath, String databaseType) {
         Properties properties = loadProperties(filePath);
+        String prefix = databaseType + ".db.";
         return new DatabaseConfig(
-                properties.getProperty("mysql.db.user"),
-                properties.getProperty("mysql.db.password"),
-                properties.getProperty("mysql.db.url"),
-                properties.getProperty("mysql.db.useSSL"));
+                properties.getProperty(prefix + "user"),
+                properties.getProperty(prefix + "password"),
+                properties.getProperty(prefix + "url"),
+                properties.getProperty(prefix + "useSSL"));
     }
 
     private Properties loadProperties(String filePath) {
