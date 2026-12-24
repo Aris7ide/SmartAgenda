@@ -68,12 +68,13 @@ class TaskDaoJDBCTest {
         }
 
         taskDao = new TaskDaoJDBC(databaseConnection);
+        taskDao.deleteAll();
     }
 
     private String simplifySchemaScript(String schema) {
         return schema
                 .replaceAll("(?m)^SET (?:@OLD_|SQL_MODE|FOREIGN_KEY_CHECKS|UNIQUE_CHECKS).*;", "")
-                .replaceAll("(?m)^SHOW WARNINGS;", "")
+                .replaceAll("(?m)^(?:SHOW WARNINGS|START TRANSACTION);", "")
                 .replaceAll("\\s+DEFAULT CHARACTER SET\\s*(?:=\\s*)?utf8mb3", "")
                 .replace("USE `smartagenda`", "SET SCHEMA `smartagenda`")
                 .replace("ENGINE = InnoDB", "")
