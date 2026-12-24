@@ -10,6 +10,7 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 public class EventDaoJDBC implements EventDao {
@@ -62,13 +63,44 @@ public class EventDaoJDBC implements EventDao {
     }
 
     @Override
-    public void delete(Event entity) {
-
+    public void delete(Event event) {
+        String sql = "DELETE FROM events WHERE id = ?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, event.getId());
+            if (statement.executeUpdate() == 0) {
+                throw new NoSuchElementException("No event found for ID " + event.getId());
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new DatabaseException("Cannot delete event because other records still reference it");
+        } catch (SQLException e) {
+            throw new DatabaseException("Error deleting event " + e.getMessage());
+        }
     }
 
     @Override
-    public Optional<Event> findById(Integer integer) {
-        return Optional.empty();
+    public void deleteAll() {
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate("DELETE FROM events");
+        } catch (SQLException e) {
+            throw new DatabaseException("Error resetting events table: " + e.getMessage());
+        }
+    }
+
+    @Override
+    public Optional<Event> findById(Integer id) {
+        String sql = """
+                SELECT id, repetition_type, repetition_date, text_title, date_creation
+                FROM events
+                WHERE id = ?
+                """;
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, id);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? Optional.of(mapResultSet(resultSet)) : Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Error finding event " + e.getMessage());
+        }
     }
 
     @Override

@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public interface EventService {
 
-     <T> void validateDto(T dto);
+    <T> void validateDto(T dto);
 
     EventResponse create(EventCreate dto);
 
@@ -27,5 +27,5 @@ public interface EventService {
 
     Optional<EventResponse> update(int id, EventUpdate dto);
 
-    boolean delete(int id);
+    void delete(int id);
 }

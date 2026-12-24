@@ -1,5 +1,6 @@
 package com.example.agenda.application.menu;
 
+import com.example.agenda.common.exception.DatabaseException;
 import com.example.agenda.common.utils.ScannerUtility;
 import com.example.agenda.event.cli.EventMenu;
 import com.example.agenda.event.dto.EventCreate;
@@ -35,7 +36,7 @@ public class EventMenuImpl implements EventMenu {
                 case 1 -> runReadEventMenu();
                 case 2 -> runCreateEventMenu();
                 case 3 -> { return; }
-                case 4 -> { return; }
+                case 4 -> runDeleteEventMenu();
                 case 0 -> { return; }
                 default -> System.out.println("Invalid option");
             }
@@ -104,6 +105,17 @@ public class EventMenuImpl implements EventMenu {
 
     @Override
     public void runDeleteEventMenu() {
+        int id = ScannerUtility.readInt("Event ID to delete?");
+        Optional<EventResponse> selected = eventService.findById(id);
+        if (selected.isEmpty()) {
+            System.out.println("No such event found");
+            return;
+        }
 
+        showEvents(List.of(selected.get()));
+        if (ScannerUtility.readYorN("Delete this event? Y/N").equalsIgnoreCase("Y")) {
+            eventService.delete(id);
+            System.out.println("Event removed successfully");
+        }
     }
 }

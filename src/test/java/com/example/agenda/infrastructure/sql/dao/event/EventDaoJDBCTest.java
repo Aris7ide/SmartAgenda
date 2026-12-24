@@ -29,6 +29,7 @@ import java.sql.Timestamp;
 import java.sql.Types;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -70,6 +71,7 @@ class EventDaoJDBCTest {
         }
 
         eventDao = new EventDaoJDBC(databaseConnection);
+        eventDao.deleteAll();
     }
 
     private String simplifySchemaScript(String schema) {
@@ -148,7 +150,9 @@ class EventDaoJDBCTest {
 
         assertThat(eventDao.findById(selected.getId())).isEmpty();
         assertThat(eventDao.findById(other.getId())).contains(other);
-        assertThat(eventDao.findAll()).containsExactly(other);
+
+        List<Event> allEvents = eventDao.findAll();
+        assertThat(allEvents).containsExactly(other);
     }
 
     @ParameterizedTest

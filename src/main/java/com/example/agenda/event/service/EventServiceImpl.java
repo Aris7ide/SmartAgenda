@@ -1,5 +1,6 @@
 package com.example.agenda.event.service;
 
+import com.example.agenda.common.exception.EntityNotFound;
 import com.example.agenda.common.utils.AnnotationValidator;
 import com.example.agenda.event.dto.EventCreate;
 import com.example.agenda.event.dto.EventResponse;
@@ -40,7 +41,7 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public Optional<EventResponse> findById(int id) {
-        return Optional.empty();
+        return eventRepository.findById(id).map(mapper::toResponse);
     }
 
     @Override
@@ -77,8 +78,11 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public boolean delete(int id) {
-        return false;
+    public void delete(int id) {
+        Optional<Event> event = eventRepository.findById(id);
+        if (event.isEmpty()) {
+            throw new EntityNotFound("Event with id " + id + " does not exist in the database.");
+        }
+        eventRepository.delete(event.get());
     }
-
 }
