@@ -22,8 +22,8 @@ public class MainMenu {
 
             switch (option) {
                 case 1 -> { return; }
-                case 2 -> runEventsMenu();
-                case 3 -> { return; }
+                case 2 ->  { return; }
+                case 3 -> runEventsMenu();
                 case 0 -> { return; }
                 default -> System.out.println("Invalid option");
             }

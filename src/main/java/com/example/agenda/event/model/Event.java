@@ -3,6 +3,7 @@ package com.example.agenda.event.model;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
@@ -15,7 +16,7 @@ import java.util.Optional;
 @AllArgsConstructor
 public class Event {
 
-    @NonNull @Positive
+    @NonNull @PositiveOrZero
     private Integer id;
 
     @NonNull

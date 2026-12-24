@@ -27,7 +27,7 @@ public class AgendaApp {
             mainMenu.start();
         }
         catch (Exception e) {
-            System.err.println("An error occurred: " + e.getMessage());
+            System.err.println("An error occurred: " + e.getClass().getName() + ": " + e.getMessage());
         }
         finally {
             if (connection != null) {
