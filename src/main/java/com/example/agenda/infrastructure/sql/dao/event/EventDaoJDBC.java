@@ -1,6 +1,7 @@
 package com.example.agenda.infrastructure.sql.dao.event;
 
 import com.example.agenda.common.exception.DatabaseException;
+import com.example.agenda.common.exception.EntityNotFound;
 import com.example.agenda.common.persistence.DatabaseConnection;
 import com.example.agenda.event.model.Event;
 import com.example.agenda.event.model.EventRepetition;
@@ -59,7 +60,25 @@ public class EventDaoJDBC implements EventDao {
 
     @Override
     public Event update(Event entity) {
-        return null;
+        String sql = """
+                UPDATE events
+                SET text_title = ?, repetition_date = ?, repetition_type = ?
+                WHERE id = ?
+                """;
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, entity.getTitle());
+            setOptionalDate(statement, 2, entity.getRepetitionDate());
+            statement.setInt(3, entity.getRepetitionType().ordinal());
+            statement.setInt(4, entity.getId());
+
+            if (statement.executeUpdate() == 0) {
+                return findById(entity.getId()).orElseThrow(() ->
+                        new EntityNotFound("No event found for ID " + entity.getId()));
+            }
+            return entity;
+        } catch (SQLException e) {
+            throw new DatabaseException("Error updating event " + e.getMessage());
+        }
     }
 
     @Override

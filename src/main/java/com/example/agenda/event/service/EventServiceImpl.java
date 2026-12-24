@@ -13,6 +13,7 @@ import org.mapstruct.factory.Mappers;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 public class EventServiceImpl implements EventService {
@@ -74,7 +75,23 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public Optional<EventResponse> update(int id, EventUpdate dto) {
-        return Optional.empty();
+        Optional<Event> selected = eventRepository.findById(id);
+        if (selected.isEmpty()) {
+            return Optional.empty();
+        }
+
+        validateDto(dto);
+        Event event = selected.get();
+        if (!dto.repetitionDate().equals(event.getRepetitionDate())
+                && dto.repetitionDate().filter(date -> !date.isAfter(LocalDate.now())).isPresent()) {
+            throw new IllegalArgumentException("A new event date must be after today");
+        }
+
+        event.setTitle(dto.title());
+        event.setRepetitionDate(dto.repetitionDate());
+        event.setRepetitionType(dto.repetitionType());
+
+        return Optional.of(mapper.toResponse(eventRepository.update(event)));
     }
 
     @Override
