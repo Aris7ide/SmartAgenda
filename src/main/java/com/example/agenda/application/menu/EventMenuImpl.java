@@ -6,9 +6,10 @@ import com.example.agenda.event.dto.EventCreate;
 import com.example.agenda.event.dto.EventResponse;
 import com.example.agenda.event.model.EventRepetition;
 import com.example.agenda.event.service.EventService;
-import com.example.agenda.event.service.EventServiceImpl;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.Optional;
 
 public class EventMenuImpl implements EventMenu {
@@ -31,7 +32,7 @@ public class EventMenuImpl implements EventMenu {
                     0. Go Back""");
 
             switch (option) {
-                case 1 -> { return; }
+                case 1 -> runReadEventMenu();
                 case 2 -> runCreateEventMenu();
                 case 3 -> { return; }
                 case 4 -> { return; }
@@ -62,7 +63,38 @@ public class EventMenuImpl implements EventMenu {
 
     @Override
     public void runReadEventMenu() {
+        List<EventResponse> visibleEvents = eventService.findAll();
 
+        while (true) {
+            showEvents(visibleEvents);
+            int option = ScannerUtility.readInt("""
+                    1. Filter by date
+                    2. Filter by repetition type
+                    3. Show all
+                    0. Back""");
+            switch (option) {
+                case 1 -> visibleEvents = eventService.findByDate(ScannerUtility.readDateCompact());
+                case 2 -> visibleEvents = eventService.findByRepetitionType(ScannerUtility.readEventRepetition(
+                        "What's the repetition?\nNONE/ANUAL/CUSTOM"));
+                case 3 -> visibleEvents = eventService.findAll();
+                case 0 -> { return; }
+                default -> System.out.println("Invalid option");
+            }
+        }
+    }
+
+    private void showEvents(List<EventResponse> events) {
+        System.out.println("YOUR EVENTS");
+        if (events.isEmpty()) {
+            System.out.println("No events found");
+            return;
+        }
+
+        for (EventResponse event : events) {
+            System.out.printf("[%d] %s | %s | %s%n", event.id(), event.title(),
+                    event.repetitionDate().map(LocalDate::toString).orElse("No date"),
+                    event.repetitionType());
+        }
     }
 
     @Override

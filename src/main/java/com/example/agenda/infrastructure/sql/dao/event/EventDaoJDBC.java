@@ -8,6 +8,7 @@ import com.example.agenda.event.repository.EventDao;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -72,7 +73,21 @@ public class EventDaoJDBC implements EventDao {
 
     @Override
     public List<Event> findAll() {
-        return List.of();
+        String sql = """
+                SELECT id, repetition_type, repetition_date, text_title, date_creation
+                FROM events
+                ORDER BY id
+                """;
+        List<Event> events = new ArrayList<>();
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            while (resultSet.next()) {
+                events.add(mapResultSet(resultSet));
+            }
+            return events;
+        } catch (SQLException e) {
+            throw new DatabaseException("Error listing events " + e.getMessage());
+        }
     }
 
     private void queryDatabaseGeneratedCreationDate(Event entity) throws SQLException {
@@ -103,13 +118,13 @@ public class EventDaoJDBC implements EventDao {
             statement.setNull(index, Types.DATE);
         }
     }
-    private Optional<Event> mapResultSet(ResultSet resultSet) throws SQLException {
-        return Optional.of(new Event(
-                resultSet.getInt(1),
-                EventRepetition.values()[resultSet.getInt(2)],
-                Optional.of(resultSet.getDate(3).toLocalDate()),
-                resultSet.getString(4),
-                resultSet.getTimestamp(5).toLocalDateTime()
-        ));
+    private Event mapResultSet(ResultSet resultSet) throws SQLException {
+        return new Event(
+                resultSet.getInt("id"),
+                EventRepetition.values()[resultSet.getInt("repetition_type")],
+                Optional.ofNullable(resultSet.getObject("repetition_date", LocalDate.class)),
+                resultSet.getString("text_title"),
+                resultSet.getTimestamp("date_creation").toLocalDateTime()
+        );
     }
 }

@@ -4,6 +4,7 @@ import com.example.agenda.event.model.EventRepetition;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -81,6 +82,17 @@ public class ScannerUtility {
             }
 
             System.err.println("Needs to be a valid date and not in the past");
+        }
+    }
+
+    public static LocalDate readDateCompact() {
+        while (true) {
+            String value = readString("Date? YYYY-MM-DD");
+            try {
+                return LocalDate.parse(value);
+            } catch (DateTimeParseException e) {
+                System.out.println("Enter a valid date in YYYY-MM-DD format");
+            }
         }
     }
 

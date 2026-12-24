@@ -6,9 +6,11 @@ import com.example.agenda.event.dto.EventResponse;
 import com.example.agenda.event.dto.EventUpdate;
 import com.example.agenda.event.mapper.EventMapper;
 import com.example.agenda.event.model.Event;
+import com.example.agenda.event.model.EventRepetition;
 import com.example.agenda.event.repository.EventRepository;
 import org.mapstruct.factory.Mappers;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -43,7 +45,25 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public List<EventResponse> findAll() {
-        return List.of();
+        return eventRepository.findAll().stream()
+                .map(mapper::toResponse)
+                .toList();
+    }
+
+    @Override
+    public List<EventResponse> findByDate(LocalDate date) {
+        return eventRepository.findAll().stream()
+                .filter(event -> event.getRepetitionDate().filter(date::equals).isPresent())
+                .map(mapper::toResponse)
+                .toList();
+    }
+
+    @Override
+    public List<EventResponse> findByRepetitionType(EventRepetition repetitionType) {
+        return eventRepository.findAll().stream()
+                .filter(event -> event.getRepetitionType() == repetitionType)
+                .map(mapper::toResponse)
+                .toList();
     }
 
     @Override
