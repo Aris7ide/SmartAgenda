@@ -1,5 +1,7 @@
 package com.example.agenda.common.utils;
 
+import com.example.agenda.event.model.EventRepetition;
+
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.Locale;
@@ -92,6 +94,19 @@ public class ScannerUtility {
                 return Priority.valueOf(input.toUpperCase(Locale.ROOT));
             }
             System.err.println("Needs to be a valid priority (LOW/MEDIUM/HIGH)");
+        }
+    }
+
+    public static EventRepetition readEventRepetition(String message) {
+        while (true) {
+            System.out.println(message);
+            String input = scanner.nextLine().trim();
+            if (input.equalsIgnoreCase("NONE")
+                    || input.equalsIgnoreCase("ANUAL")
+                    || input.equalsIgnoreCase("CUSTOM")) {
+                return EventRepetition.valueOf(input.toUpperCase(Locale.ROOT));
+            }
+            System.err.println("Needs to be a valid priority (NONE/ANUAL/CUSTOM)");
         }
     }
 }

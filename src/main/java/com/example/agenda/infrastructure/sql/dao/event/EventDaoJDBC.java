@@ -1,0 +1,115 @@
+package com.example.agenda.infrastructure.sql.dao.event;
+
+import com.example.agenda.common.exception.DatabaseException;
+import com.example.agenda.common.persistence.DatabaseConnection;
+import com.example.agenda.event.model.Event;
+import com.example.agenda.event.model.EventRepetition;
+import com.example.agenda.event.repository.EventDao;
+
+import java.sql.*;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+public class EventDaoJDBC implements EventDao {
+    private final Connection connection;
+
+    public EventDaoJDBC(DatabaseConnection connection) {
+        this.connection = connection.getConnection();
+    }
+
+    @Override
+    public Event save(Event entity) {
+        String sql = """
+                INSERT INTO events
+                (repetition_type, repetition_date, text_title)
+                VALUES (?, ?, ?)
+                """;
+
+        try {
+            try (PreparedStatement statement = connection.prepareStatement(
+                    sql, Statement.RETURN_GENERATED_KEYS)) {
+
+                statement.setInt(1, entity.getRepetitionType().ordinal());
+                setOptionalDate(statement, 2, entity.getRepetitionDate());
+                statement.setString(3, entity.getTitle());
+
+                statement.executeUpdate();
+
+                try (ResultSet keys = statement.getGeneratedKeys()) {
+                    if (!keys.next()) {
+                        throw new DatabaseException(
+                                "Failed to retrieve generated task ID");
+                    }
+
+                    entity.setId(keys.getInt(1));
+                }
+            }
+
+            queryDatabaseGeneratedCreationDate(entity);
+
+            return entity;
+
+        } catch (SQLException e) {
+            throw new DatabaseException("Error saving task " + e.getMessage());
+        }
+    }
+
+    @Override
+    public Event update(Event entity) {
+        return null;
+    }
+
+    @Override
+    public void delete(Event entity) {
+
+    }
+
+    @Override
+    public Optional<Event> findById(Integer integer) {
+        return Optional.empty();
+    }
+
+    @Override
+    public List<Event> findAll() {
+        return List.of();
+    }
+
+    private void queryDatabaseGeneratedCreationDate(Event entity) throws SQLException {
+        String selectSql = """
+                SELECT date_creation
+                FROM events
+                WHERE id = ?
+                """;
+
+        try (PreparedStatement statement =
+                     connection.prepareStatement(selectSql)) {
+
+            statement.setInt(1, entity.getId());
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    entity.setCreatedOn(
+                            resultSet.getTimestamp("date_creation")
+                                    .toLocalDateTime());
+                }
+            }
+        }
+    }
+    private void setOptionalDate(PreparedStatement statement, int index, Optional<LocalDate> date) throws SQLException {
+        if (date != null && date.isPresent()) {
+            statement.setDate(index, Date.valueOf(date.get()));
+        } else {
+            statement.setNull(index, Types.DATE);
+        }
+    }
+    private Optional<Event> mapResultSet(ResultSet resultSet) throws SQLException {
+        return Optional.of(new Event(
+                resultSet.getInt(1),
+                EventRepetition.values()[resultSet.getInt(2)],
+                Optional.of(resultSet.getDate(3).toLocalDate()),
+                resultSet.getString(4),
+                resultSet.getTimestamp(5).toLocalDateTime()
+        ));
+    }
+}
