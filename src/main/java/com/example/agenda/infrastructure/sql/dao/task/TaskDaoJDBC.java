@@ -2,8 +2,6 @@
 package com.example.agenda.infrastructure.sql.dao.task;
 
 import com.example.agenda.common.exception.DatabaseException;
-import com.example.agenda.common.utils.Priority;
-import com.example.agenda.common.utils.Status;
 import com.example.agenda.common.persistence.DatabaseConnection;
 import com.example.agenda.task.model.Task;
 import com.example.agenda.task.repository.TaskDao;
@@ -156,7 +154,7 @@ public class TaskDaoJDBC implements TaskDao {
 
                 try (ResultSet resultSet = statement.executeQuery()) {
                     if (resultSet.next()) {
-                        return mapResultSet(resultSet);
+                        return Optional.of(TaskRowMapper.map(resultSet));
                     }
                 }
             }
@@ -180,7 +178,7 @@ public class TaskDaoJDBC implements TaskDao {
                  ResultSet resultSet = statement.executeQuery()) {
 
                 while (resultSet.next()) {
-                    tasks.add(mapResultSet(resultSet).orElse(null));
+                    tasks.add(TaskRowMapper.map(resultSet));
                 }
             }
 
@@ -206,17 +204,5 @@ public class TaskDaoJDBC implements TaskDao {
         } else {
             statement.setNull(5, Types.TIMESTAMP);
         }
-    }
-
-    private Optional<Task> mapResultSet(ResultSet resultSet) throws SQLException {
-        return Optional.of(new Task(
-                resultSet.getInt("id"),
-                resultSet.getString("text_title"),
-                resultSet.getString("text_content"),
-                Priority.values()[resultSet.getInt("priority")],
-                Optional.ofNullable(resultSet.getTimestamp("date_proximity")).map(Timestamp::toLocalDateTime),
-                resultSet.getTimestamp("date_creation").toLocalDateTime(),
-                Status.values()[resultSet.getInt("status")]
-        ));
     }
 }
