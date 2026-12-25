@@ -1,8 +1,8 @@
 package com.example.agenda.application.menu;
 
-import com.example.agenda.common.exception.DatabaseException;
 import com.example.agenda.common.utils.ScannerUtility;
 import com.example.agenda.event.cli.EventMenu;
+import com.example.agenda.event.cli.EventTaskMenu;
 import com.example.agenda.event.dto.EventCreate;
 import com.example.agenda.event.dto.EventResponse;
 import com.example.agenda.event.dto.EventUpdate;
@@ -18,8 +18,11 @@ public class EventMenuImpl implements EventMenu {
 
     private final EventService eventService;
 
-    public EventMenuImpl(EventService eventService) {
+    private final EventTaskMenu eventTaskMenu;
+
+    public EventMenuImpl(EventService eventService, EventTaskMenu eventTaskMenu) {
         this.eventService = eventService;
+        this.eventTaskMenu = eventTaskMenu;
     }
 
     @Override
@@ -31,6 +34,7 @@ public class EventMenuImpl implements EventMenu {
                     2. Create a new event
                     3. Update an event
                     4. Delete events
+                    5. Manage event tasks
                     0. Go Back""");
 
             switch (option) {
@@ -38,6 +42,7 @@ public class EventMenuImpl implements EventMenu {
                 case 2 -> runCreateEventMenu();
                 case 3 -> runEditEventMenu();
                 case 4 -> runDeleteEventMenu();
+                case 5 -> eventTaskMenu.runMainMenu();
                 case 0 -> { return; }
                 default -> System.out.println("Invalid option");
             }
