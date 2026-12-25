@@ -191,6 +191,15 @@ public class TaskDaoJDBC implements TaskDao {
         return tasks;
     }
 
+    @Override
+    public void deleteAll() {
+        try (Statement statement = connection.createStatement()) {
+            statement.executeUpdate("DELETE FROM tasks");
+        } catch (SQLException e) {
+            throw new DatabaseException("Error resetting tasks table: " + e.getMessage());
+        }
+    }
+
     private void setDueDate(PreparedStatement statement, Optional<LocalDateTime> dueDate) throws SQLException {
         if (dueDate != null && dueDate.isPresent()) {
             statement.setTimestamp(5, Timestamp.valueOf(dueDate.get()));
