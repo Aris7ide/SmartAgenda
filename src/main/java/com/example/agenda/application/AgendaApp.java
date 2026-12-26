@@ -1,57 +1,15 @@
 package com.example.agenda.application;
 
-import com.example.agenda.application.menu.EventMenuImpl;
-import com.example.agenda.application.menu.MainMenu;
-import com.example.agenda.common.exception.DatabaseException;
-import com.example.agenda.common.persistence.DatabaseConnection;
-import com.example.agenda.common.persistence.DatabaseConfig;
-import com.example.agenda.common.persistence.DatabaseConfigFactory;
-import com.example.agenda.event.cli.EventMenu;
-import com.example.agenda.event.repository.EventDao;
-import com.example.agenda.event.repository.EventRepository;
-import com.example.agenda.event.service.EventService;
-import com.example.agenda.event.service.EventServiceImpl;
-import com.example.agenda.infrastructure.sql.dao.event.EventDaoJDBC;
-import com.example.agenda.task.repository.TaskDao;
-import com.example.agenda.infrastructure.sql.dao.task.TaskDaoJDBC;
 import com.example.agenda.task.cli.TaskMenu;
 import com.example.agenda.task.service.TaskService;
 
 public class AgendaApp {
 
-    public static void main(String[] args) {
-        DatabaseConnection connection = null;
-        try {
-            connection = initDatabase();
-            MainMenu mainMenu = initMainMenu(connection);
-            mainMenu.start();
-        }
-        catch (Exception e) {
-            System.err.println("An error occurred: " + e.getClass().getName() + ": " + e.getMessage());
-        }
-        finally {
-            if (connection != null) {
-                connection.closeConnection();
-            }
-        }
-    }
+    public void main(String[] args) {
 
-    private static DatabaseConnection initDatabase() {
-        DatabaseConfig config = new DatabaseConfigFactory()
-                .createConfigFromResource("/application.properties", "mysql");
-        return new DatabaseConnection(config);
-    }
+        TaskMenu taskMenu = new TaskMenu();
 
-    private static MainMenu initMainMenu(DatabaseConnection connection) {
-        TaskDao taskDao = new TaskDaoJDBC(connection);
-        TaskService taskService = new TaskService(taskDao);
-        TaskMenu taskMenu = new TaskMenu(taskService);
-
-        EventDao eventDao = new EventDaoJDBC(connection);
-        EventRepository eventRepository = new EventRepository(eventDao);
-        EventService eventService = new EventServiceImpl(eventRepository);
-        EventMenu eventMenu = new EventMenuImpl(eventService);
-
-        return new MainMenu(taskMenu, eventMenu);
+        // MENU CREATE TASK ARIS
+        taskMenu.Start();
     }
 }
