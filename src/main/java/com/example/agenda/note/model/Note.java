@@ -2,7 +2,7 @@ package com.example.agenda.note.model;
 
 public class Note {
 
-    private Long id;
+    private final Long id;
     private String title;
     private String content;
     private Long taskId;

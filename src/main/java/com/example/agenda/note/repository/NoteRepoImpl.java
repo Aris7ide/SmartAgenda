@@ -2,6 +2,7 @@ package com.example.agenda.note.repository;
 
 import com.example.agenda.note.model.Note;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,22 +25,24 @@ public class NoteRepoImpl implements NoteRepository{
 
     @Override
     public Optional<Note> findById(Long id) {
-        return Optional.empty();
+        return Optional.ofNullable(notesMap.get(id));
     }
 
     @Override
     public List<Note> findAll() {
-        return List.of();
+        return Arrays.asList(notesMap.values().toArray(new Note[0]));
     }
 
     @Override
     public List<Note> findByTaskId(Long taskId) {
-        return List.of();
+        return notesMap.values().stream()
+                .filter(note -> note.getTaskId().equals(taskId))
+                .toList();
     }
 
     @Override
     public void deleteById(Long id) {
-        return note;
+        notesMap.remove(id) ;
     }
 
 }
